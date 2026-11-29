@@ -1,14 +1,22 @@
-/* jsnwng light theme (jsnwng.dev). Tokens only, so a dark swap is one block. */
+/* jsnwng v2 (mugrack). Tier tokens only: surface, text, border, action, plus the go and stop signals.
+   Light is Honda Championship White with olive ink; dark is Acura Nighthawk Black Pearl with cream ink. */
 :root {
-  --bg: #ffffff;
-  --fg: #0a0a0a;
-  --dim: #666666;
-  --faint: #d4d4d4;
-  --aqua: #0b7d8a;
-  --red: #c2361c;
-  --mono: 'Courier New', Courier, monospace;
+  --surface-primary: #f2f1eb;
+  --surface-secondary: #ffffff;
+  --surface-tertiary: #e9e4d6;
+  --text-primary: #3c402f;
+  --text-secondary: #5f624f;
+  --text-tertiary: #9a9c86;
+  --border-primary: #70735d;
+  --border-secondary: #bfb2a3;
+  --action-primary: var(--text-primary);
+  --on-action-primary: #f2f1eb;
+  --go: #4f6b2a;
+  --stop: #c2361c;
+  --shadow-window: 0 1px 2px rgba(29, 29, 27, 0.06), 0 8px 24px rgba(29, 29, 27, 0.08);
+  --mono: 'Courier Prime', 'Courier New', Courier, monospace;
   /* the 3D view's palette: for the picture only, never interface (like the pixel palette on fishbowl).
-     The view sits on its own dark stage inside the window, the way the bowl has its own water. */
+     The view sits on its own dark stage inside the window in both themes, the way the bowl has its own water. */
   --stage: #12191c;
   --stage-grid: #243035;
   --rack: #35b3a7; /* PETG */
@@ -19,6 +27,23 @@
   --hump: #7d8d95;
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-primary: #0d0e13;
+    --surface-secondary: #17191a;
+    --surface-tertiary: #23261e;
+    --text-primary: #f2ebdc;
+    --text-secondary: #a2a686;
+    --text-tertiary: #5e6152;
+    --border-primary: #70735d;
+    --border-secondary: #2e3127;
+    --on-action-primary: #0d0e13;
+    --go: #a9c46c;
+    --stop: #ff5a3c;
+    --shadow-window: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
 
 * {
   box-sizing: border-box;
@@ -27,20 +52,24 @@
 html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--surface-primary);
+  color: var(--text-primary);
   font-family: var(--mono);
   font-size: 14px;
-  line-height: normal;
+  line-height: 20px;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--dim);
+  color: var(--text-secondary);
   text-decoration: none;
 }
 a:hover {
-  color: var(--fg);
+  color: var(--text-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--go);
+  outline-offset: 2px;
 }
 
 /* the way back to jsnwng.dev: plain text in the top-left corner, in the air above the title */
@@ -48,17 +77,14 @@ a:hover {
   position: absolute;
   top: 16px;
   left: 16px;
-  font-size: 12px;
-}
-.home-link:focus-visible {
-  outline: 1px solid var(--aqua);
-  outline-offset: 2px;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .col {
   width: min(640px, 100% - 32px);
   margin: 0 auto;
-  padding: 72px 0 40px;
+  padding: 72px 0 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,29 +93,29 @@ a:hover {
   width: min(980px, 100% - 32px);
 }
 
-/* page header: just bold text */
+/* the header: the bold lowercase title and the lead */
 .title {
   margin: 0;
-  font-size: 24px;
-  font-weight: bold;
-  line-height: 1;
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 700;
 }
-
 .intro {
-  max-width: 520px;
-  margin: 14px auto 0;
-  font-size: 13px;
-  line-height: 1.5;
+  max-width: 34em;
+  margin: 16px auto 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--text-secondary);
   text-align: center;
 }
 
 /* the window and the inputs beside it; the panel drops under the window on a phone */
 .layout {
   width: 100%;
-  margin-top: 24px;
+  margin-top: 40px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 32px;
   align-items: start;
 }
 @media (max-width: 760px) {
@@ -111,20 +137,22 @@ a:hover {
   }
 }
 
-/* the view as a window: a thin title bar with the status above it, a player-style toolbar
-   below it, all inside one border */
+/* the view as a window: the status bar, the 3D view, a toolbar on surface-primary */
 .window {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--faint);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-secondary);
+  box-shadow: var(--shadow-window);
 }
 .titlebar {
   margin: 0;
-  height: 22px;
-  padding: 0 8px;
-  border-bottom: 1px solid var(--faint);
-  font-size: 11px;
-  line-height: 21px;
+  min-height: 32px;
+  padding: 7px 16px;
+  border-bottom: 1px solid var(--border-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 18px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -149,76 +177,77 @@ a:hover {
 .view .nogl {
   margin: 0;
   padding: 16px;
-  color: #8a8a8a; /* dim, as on the dark theme */
-  font-size: 12px;
+  color: var(--shell); /* on the dark stage in both themes */
+  font-size: 13px;
+  line-height: 18px;
 }
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-top: 1px solid var(--faint);
+  gap: 8px;
+  padding: 8px;
+  border-top: 1px solid var(--border-secondary);
+  background: var(--surface-primary);
 }
-/* small boxed buttons: outlined = an action, filled = the setting that's on */
+.toolbar .end {
+  margin-left: auto;
+}
+
+/* toolbar buttons: outlined in border-primary = an action, filled with action-primary = the setting that's on */
 .tool {
-  height: 22px;
-  padding: 0 8px;
-  border: 1px solid var(--faint);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0.16em 12px 0; /* the optical nudge: Courier Prime sits high in its line box */
+  border: 1px solid var(--border-primary);
   border-radius: 0;
-  background: none;
-  color: var(--dim);
-  font: 11px var(--mono);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: 400 14px/20px var(--mono);
   white-space: nowrap;
   cursor: pointer;
 }
 .tool:hover:not(:disabled) {
-  color: var(--fg);
-  border-color: var(--dim);
+  background: var(--surface-tertiary);
+}
+.tool.on,
+.tool.on:hover:not(:disabled) {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--on-action-primary);
+  font-weight: 700;
 }
 .tool:disabled {
-  color: var(--faint);
+  border-color: var(--border-secondary);
+  background: transparent;
+  color: var(--text-tertiary);
   cursor: default;
-}
-.tool.on {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
-}
-.tool.go {
-  border-color: var(--aqua);
-  color: var(--aqua);
-}
-.tool:focus-visible {
-  outline: 1px solid var(--aqua);
-  outline-offset: 1px;
 }
 /* a thin rule between groups of buttons */
 .tool-sep {
   width: 1px;
-  height: 14px;
+  height: 18px;
   margin: 0 4px;
-  background: var(--faint);
+  background: var(--border-secondary);
 }
 @media (max-width: 560px) {
   .tool-sep {
     display: none; /* the toolbar wraps on a phone, and a rule at the end of a row looks lost */
   }
 }
-.toolbar .end {
-  margin-left: auto;
-}
 .tool-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
-/* the side panel: plain groups of fields, no cards */
+/* the side panel: plain groups of fields on the page, no cards */
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  font-size: 12px;
+  gap: 32px;
   min-width: 0;
 }
 .group {
@@ -227,21 +256,23 @@ a:hover {
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  min-width: 0;
 }
 .group legend {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   padding: 0;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
 }
 /* one dimension: its name and a number box on one line, the slider under them */
 .field {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 2px 8px;
-  color: var(--dim);
+  gap: 4px 8px;
+  color: var(--text-secondary);
 }
 .field .num {
   display: flex;
@@ -249,14 +280,14 @@ a:hover {
   gap: 6px;
 }
 .field input[type='number'] {
-  width: 72px;
-  height: 22px;
-  padding: 0 6px;
-  border: 1px solid var(--faint);
+  width: 76px;
+  height: 28px;
+  padding: 0.16em 8px 0;
+  border: 1px solid var(--border-primary);
   border-radius: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 12px var(--mono);
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  font: 14px/20px var(--mono);
   text-align: right;
   -moz-appearance: textfield;
 }
@@ -265,19 +296,12 @@ a:hover {
   -webkit-appearance: none;
   margin: 0;
 }
-.field input[type='number']:hover {
-  border-color: var(--dim);
-}
-.field input:focus-visible {
-  outline: 1px solid var(--aqua);
-  outline-offset: 1px;
-}
 
-/* the slider: a hairline track and a small square thumb in fg; the number box carries the value */
+/* the slider: a hairline track and a small square thumb in text-primary; the number box carries the value */
 .slider {
   grid-column: 1 / -1;
   width: 100%;
-  height: 16px;
+  height: 18px;
   margin: 0;
   background: none;
   -webkit-appearance: none;
@@ -286,33 +310,33 @@ a:hover {
 }
 .slider::-webkit-slider-runnable-track {
   height: 1px;
-  background: var(--faint);
+  background: var(--border-primary);
 }
 .slider::-moz-range-track {
   height: 1px;
-  background: var(--faint);
+  background: var(--border-primary);
 }
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 10px;
-  height: 10px;
-  margin-top: -4.5px;
+  width: 12px;
+  height: 12px;
+  margin-top: -5.5px;
   border: 0;
   border-radius: 0;
-  background: var(--fg);
+  background: var(--text-primary);
 }
 .slider::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   border: 0;
   border-radius: 0;
-  background: var(--fg);
+  background: var(--text-primary);
 }
 .slider:hover::-webkit-slider-runnable-track {
-  background: var(--dim);
+  background: var(--text-primary);
 }
 .slider:hover::-moz-range-track {
-  background: var(--dim);
+  background: var(--text-primary);
 }
 .panel > .tool,
 .group > .tool {
@@ -321,7 +345,7 @@ a:hover {
 .rows {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .rows[hidden] {
   display: none;
@@ -334,7 +358,7 @@ a:hover {
   gap: 6px 12px;
 }
 .facts dt {
-  color: var(--dim);
+  color: var(--text-secondary);
 }
 .facts dd {
   margin: 0;
@@ -342,47 +366,41 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 .facts dd.stop {
-  color: var(--red);
+  color: var(--stop);
+  font-weight: 700;
 }
 
 .note {
   margin: 0;
-  color: var(--dim);
-  line-height: 1.5;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 18px;
 }
 
 /* the window and the print section under it */
 .main {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 40px;
   min-width: 0;
 }
 .section {
   margin: 0;
   font-size: 20px;
-  font-weight: normal;
-  line-height: 1.08;
+  line-height: 26px;
+  font-weight: 700;
 }
 .print {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  font-size: 12px;
+  gap: 16px;
 }
 /* a group's name, right above its choices */
 .print .label {
   margin: 0 0 -8px;
-  color: var(--dim);
+  color: var(--text-secondary);
 }
-.print .choice .tool {
-  height: 24px;
-  font-size: 12px;
-}
-.print .choice .tool.on {
-  font-weight: bold;
-}
-/* the two files side by side, each a short list of facts */
+/* the two files side by side, each a short list of facts over its export */
 .files {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -396,7 +414,7 @@ a:hover {
 .files .file {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .files .facts {
   flex: 1;
@@ -404,55 +422,67 @@ a:hover {
 }
 .files .facts dt.file {
   grid-column: 1 / -1;
-  color: var(--fg);
-  font-weight: bold;
+  color: var(--text-primary);
+  font-weight: 700;
 }
 .sock {
   max-width: 300px;
 }
 
-/* the main action: a full-size button filled with fg */
+/* the main action: a full-size button filled with action-primary */
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 24px;
-  padding: 0 16px;
-  border: 1px solid var(--fg);
+  min-height: 34px;
+  padding: 0.16em 16px 0;
+  border: 1px solid var(--action-primary);
   border-radius: 0;
-  background: var(--fg);
-  color: var(--bg);
-  font: bold 12px var(--mono);
+  background: var(--action-primary);
+  color: var(--on-action-primary);
+  font: 700 14px/20px var(--mono);
+  white-space: nowrap;
   cursor: pointer;
 }
 .btn:hover:not(:disabled) {
-  background: var(--bg);
-  color: var(--fg);
+  filter: brightness(1.12);
 }
 .btn:disabled {
-  border-color: var(--faint);
-  background: var(--bg);
-  color: var(--faint);
+  background: transparent;
+  border-color: var(--border-secondary);
+  color: var(--text-tertiary);
+  font-weight: 400;
   cursor: default;
 }
-.btn:focus-visible,
-.link:focus-visible {
-  outline: 1px solid var(--aqua);
-  outline-offset: 2px;
-}
-/* secondary actions: plain dim text */
+/* an inline action in running text: the tertiary tier, underlined */
 .link {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--dim);
-  font: 12px var(--mono);
+  color: var(--text-secondary);
+  font: inherit;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: var(--border-primary);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 .link:hover:not(:disabled) {
-  color: var(--fg);
+  color: var(--text-primary);
+  text-decoration-color: currentColor;
 }
 .link:disabled {
-  color: var(--faint);
+  color: var(--text-tertiary);
   cursor: default;
+}
+
+/* phones: controls grow toward the touch size */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  .tool,
+  .field input[type='number'] {
+    min-height: 40px;
+  }
 }
