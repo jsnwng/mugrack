@@ -4,6 +4,7 @@ import { layout, type Layout } from './layout'
 import { loadGeometry, type Geometry } from './manifold'
 import { BED, DEFAULT_COOLER, DEFAULT_MUG, SOCK, plate, rack, type Cooler, type Mug, type Rack } from './rack'
 import { SocketView } from './socket'
+import { mountStory } from './story'
 import { RackView, type Kind, type ViewMode } from './view'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -323,6 +324,7 @@ showCooler()
 showMug()
 showSock()
 update()
+mountStory()
 
 loadGeometry()
   .then((g) => {
