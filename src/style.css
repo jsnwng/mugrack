@@ -157,7 +157,7 @@ a:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-bottom: 32px;
+  margin: 32px 0; /* the same air above and below, between the opening paragraph and the rest */
 }
 .photos figure {
   margin: 0;
