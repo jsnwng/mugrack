@@ -4,6 +4,7 @@ import { layout, type Layout } from './layout'
 import { loadGeometry, type Geometry } from './manifold'
 import { BED, DEFAULT_COOLER, DEFAULT_MUG, SOCK, plate, rack, type Cooler, type Mug, type Rack } from './rack'
 import { PartView } from './part'
+import { coolerShape, mugShape } from './shapes'
 import { SocketView } from './socket'
 import { mountStory } from './story'
 import { RackView, type Kind, type ViewMode } from './view'
@@ -129,6 +130,9 @@ let sockView: SocketView | null = null
 let headView: PartView | null = null
 let plateView: PartView | null = null
 let postsView: PartView | null = null
+let coolerView: PartView | null = null
+let mugView: PartView | null = null
+let drawn = { cooler: '', mug: '' }
 
 // the outlines of what you're printing: in the header, and over each export
 function drawParts(): void {
@@ -172,6 +176,11 @@ function update(): void {
   printFacts(r, lay)
   sockView?.set(fit.socket)
   drawParts()
+  // the panel's drawings: redrawn only when their own sliders move
+  const ck = JSON.stringify(cooler), mk = JSON.stringify(mug)
+  if (coolerView && ck !== drawn.cooler) coolerView.draw(coolerShape(cooler))
+  if (mugView && mk !== drawn.mug) mugView.draw(mugShape(mug))
+  drawn = { cooler: ck, mug: mk }
   queueGeometry()
 }
 
@@ -296,8 +305,10 @@ try {
   headView = new PartView($('headView'))
   plateView = new PartView($('plateView'))
   postsView = new PartView($('postsView'))
+  coolerView = new PartView($('coolerView'))
+  mugView = new PartView($('mugView'))
 } catch {
-  for (const id of ['sockView', 'headView', 'plateView', 'postsView']) $(id).hidden = true
+  for (const id of ['sockView', 'headView', 'plateView', 'postsView', 'coolerView', 'mugView']) $(id).hidden = true
 }
 
 function choose<T extends string>(selector: string, attr: string, set: (v: T) => void): void {

@@ -10,9 +10,9 @@ export type ViewMode = 'cooler' | 'module' | 'stack' | 'exploded'
 export type Kind = 'full' | 'half'
 
 const EXPLODE = 80 // how far the exploded view lifts the upper plate
-const GLASS_WALL = 2.5 // mm, the mug's wall
-const GLASS_FLOOR = 9 // mm, its heavy base
-const HANDLE_R = 5 // mm, the handle's thickness / 2
+export const GLASS_WALL = 2.5 // mm, the mug's wall
+export const GLASS_FLOOR = 9 // mm, its heavy base
+export const HANDLE_R = 5 // mm, the handle's thickness / 2
 
 function token(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
