@@ -109,6 +109,79 @@ a:hover {
   text-align: center;
 }
 
+/* the two pages, under the lead: boxed tabs, the current one filled */
+.subnav {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* a tab is the secondary tier; the label gets the 0.16em optical nudge so Courier Prime sits centered */
+.subnav .tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.16em 12px 0;
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.subnav .tab:hover {
+  background: var(--surface-tertiary);
+}
+.subnav .tab.on,
+.subnav .tab.on:hover {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--on-action-primary);
+  font-weight: 700;
+}
+
+/* the story: running text on the page, left-aligned, with the two photos side by side on top */
+.story {
+  width: 100%;
+  max-width: 36em;
+  margin-top: 40px;
+  font-size: 16px;
+  line-height: 26px;
+}
+.story p {
+  margin: 0 0 20px;
+}
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.photos figure {
+  margin: 0;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-secondary);
+}
+.photos figcaption {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+/* a link in running text: text-secondary, underlined */
+.inline {
+  text-decoration: underline;
+  text-decoration-color: var(--border-primary);
+  text-underline-offset: 3px;
+}
+.inline:hover {
+  text-decoration-color: currentColor;
+}
+
 /* the window and the inputs beside it; the panel drops under the window on a phone */
 .layout {
   width: 100%;
@@ -482,6 +555,7 @@ a:hover {
     min-height: 44px;
   }
   .tool,
+  .subnav .tab,
   .field input[type='number'] {
     min-height: 40px;
   }

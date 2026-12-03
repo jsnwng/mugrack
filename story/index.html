@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Why I made mugrack: a frozen beer mug at a Korean pub, and printed racks to keep mine cold at home." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+    <meta name="theme-color" content="#f2f1eb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0e13" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>mugrack · story</title>
+  </head>
+  <body>
+    <a class="home-link" href="https://jsnwng.dev/">jsnwng.dev</a>
+    <main class="col">
+      <!-- the same header as the rack page, so the tabs stay put when you switch -->
+      <h1 class="title">mugrack</h1>
+
+      <p class="intro">
+        I keep glass mugs in a chest freezer, stacked on printed racks. Enter your freezer or cooler and your mug, and
+        this sizes the rack to fit, shows it, and gives you the STL files to print it.
+      </p>
+
+      <nav class="subnav" aria-label="pages">
+        <a class="tab" href="/">rack</a>
+        <a class="tab on" href="/story/" aria-current="page">story</a>
+      </nav>
+
+      <article class="story">
+        <div class="photos">
+          <figure>
+            <img src="./pub.webp" width="640" height="800" alt="A frosted glass mug of beer, its foam standing up over the rim, printed Yeok Jeon Halmaek 1982" />
+            <figcaption>the mug at Yeok Jeon Halmaek</figcaption>
+          </figure>
+          <figure>
+            <img src="./freezer.webp" width="640" height="800" alt="Glass mugs stacked on grey and blue printed racks inside a chest freezer" />
+            <figcaption>mine, in my freezer</figcaption>
+          </figure>
+        </div>
+
+        <p>
+          I was recently introduced to a Korean pub that serves beer in a frozen mug. Now, while that may not sound
+          unique on the surface, tasting one has taken me on a journey to try and recreate it at home.
+        </p>
+        <p>
+          The pub is Yeok Jeon Halmaek, and it has been around since 1982. The mug comes to the table frosted white,
+          cold enough that the foam stands up over the rim.
+        </p>
+        <p>
+          At home, that meant two things: glass mugs, and somewhere very cold to keep them. I purchased 16 oz glass mugs
+          and a small 3.5 cubic foot chest freezer. Mugs standing on the floor of a chest freezer waste most of its
+          height, and stacking glass on glass is how you lose a mug.
+        </p>
+        <p>
+          So I designed a rack: a plate that holds four mugs by their bases, posts that hold up the next plate, and
+          enough plates to reach the lid. Four plates hold 16 mugs.
+        </p>
+        <p>
+          It took a few rounds. The posts press into square sockets, and a tenth of a millimeter decides whether they
+          hold or slide out: 12.8 mm was right in PETG on my printer. A half plate on four posts wobbled, so it got six.
+        </p>
+        <p>
+          Every freezer and mug is different, so <a class="inline" href="/">mugrack</a> takes yours.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
