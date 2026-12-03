@@ -1,14 +1,13 @@
 // The story as a modal over the rack, so the rack you've sized is still there when you close it.
 // The story's own page (/story/) stays the source: its article is fetched once and shown in a <dialog>.
 // The address follows the dialog (/story/ while it's open), so back closes it, forward opens it again,
-// and a reload or a shared link lands on the story page itself. Without this script the tab is a plain link.
+// and a reload or a shared link lands on the story page itself. Without this script the link just goes there.
 
 const STORY = '/story/'
 
 export function mountStory(): void {
-  const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav.subnav .tab'))
-  const storyTab = tabs.find((t) => t.getAttribute('href') === STORY)
-  if (!storyTab || typeof HTMLDialogElement !== 'function') return
+  const storyLink = document.querySelector<HTMLAnchorElement>('a[data-story]')
+  if (!storyLink || typeof HTMLDialogElement !== 'function') return
 
   const dialog = document.createElement('dialog')
   dialog.className = 'story-dialog'
@@ -33,15 +32,6 @@ export function mountStory(): void {
       })
       .catch(() => ((article = null), null)))
 
-  const mark = (open: boolean) => {
-    for (const t of tabs) {
-      const on = t === storyTab ? open : !open
-      t.classList.toggle('on', on)
-      if (on) t.setAttribute('aria-current', 'page')
-      else t.removeAttribute('aria-current')
-    }
-  }
-
   async function open(push: boolean): Promise<void> {
     const a = await load()
     if (!a) {
@@ -52,16 +42,15 @@ export function mountStory(): void {
     if (push) history.pushState({ story: true }, '', STORY)
     if (!dialog.open) dialog.showModal()
     body.scrollTop = 0
-    mark(true)
   }
 
-  storyTab.addEventListener('pointerenter', () => void load(), { once: true })
-  storyTab.addEventListener('click', (e) => {
+  storyLink.addEventListener('pointerenter', () => void load(), { once: true })
+  storyLink.addEventListener('click', (e) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // new tab and friends: the page
     e.preventDefault()
     void open(true)
   })
-  // the rack tab, the close button, a click on the backdrop and the story's own link to the rack all close it
+  // the close button, a click on the backdrop and the story's own link to the rack all close it
   dialog.addEventListener('click', (e) => {
     const t = e.target as HTMLElement
     const link = t.closest('a')
@@ -71,7 +60,6 @@ export function mountStory(): void {
     }
   })
   dialog.addEventListener('close', () => {
-    mark(false)
     if (history.state?.story) history.back()
   })
   window.addEventListener('popstate', () => {

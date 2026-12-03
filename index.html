@@ -16,7 +16,7 @@
   <body>
     <a class="home-link" href="https://jsnwng.dev/">jsnwng.dev</a>
     <main class="col wide">
-      <!-- the header: the plate as a line drawing, the title and what this does beside it, the pages on the right -->
+      <!-- the header: the plate as a line drawing, the title, what this does, and a link to the story behind it -->
       <header class="head">
         <figure class="plate-view" id="plateView" aria-hidden="true"></figure>
         <div class="head-text">
@@ -25,18 +25,15 @@
             Enter your freezer or cooler and your mug, and this sizes the rack to fit, shows it, and gives you the STL
             files to print it.
           </p>
+          <a class="inline why" href="/story/" data-story>what the heck is this?</a>
         </div>
-        <nav class="subnav" aria-label="pages">
-          <a class="tab on" href="/" aria-current="page">rack</a>
-          <a class="tab" href="/story/">story</a>
-        </nav>
       </header>
 
       <div class="layout">
         <div class="main">
         <!-- the rack size comes first: it decides what the view shows and what gets printed -->
         <div class="kindbar">
-          <span class="label" id="kindLabel">rack size</span>
+          <span class="label" id="kindLabel">select size</span>
           <div class="tool-group" role="group" aria-labelledby="kindLabel">
             <button type="button" class="tool on" data-kind="full" aria-pressed="true">full rack · 2 × 2 mugs</button>
             <button type="button" class="tool" data-kind="half" aria-pressed="false">half rack · 1 × 2 mugs</button>

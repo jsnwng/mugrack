@@ -111,12 +111,12 @@ a:hover {
   text-align: center;
 }
 
-/* the rack page's header, left-aligned with everything under it: the plate drawn in ink, the title and a short
-   blurb beside it, the two pages as tabs at the right */
+/* the rack page's header, left-aligned with everything under it: the plate drawn in ink, then the title, a short
+   blurb and the link to the story */
 .head {
   width: 100%;
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr) auto;
+  grid-template-columns: 168px minmax(0, 1fr);
   align-items: center;
   gap: 24px;
 }
@@ -142,9 +142,10 @@ a:hover {
   font-size: 14px;
   line-height: 20px;
 }
-.head .subnav {
-  margin-top: 0;
-  align-self: end;
+.head .why {
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 20px;
 }
 @media (max-width: 760px) {
   .head {
@@ -153,10 +154,6 @@ a:hover {
   }
   .plate-view {
     width: 112px;
-  }
-  .head .subnav {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
   }
 }
 
