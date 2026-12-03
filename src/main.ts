@@ -3,6 +3,7 @@ import { stl, type Part } from './geometry'
 import { layout, type Layout } from './layout'
 import { loadGeometry, type Geometry } from './manifold'
 import { BED, DEFAULT_COOLER, DEFAULT_MUG, SOCK, plate, rack, type Cooler, type Mug, type Rack } from './rack'
+import { SocketView } from './socket'
 import { RackView, type Kind, type ViewMode } from './view'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -113,6 +114,7 @@ function queueGeometry(): void {
 /* ---------- the page ---------- */
 
 let view: RackView | null = null
+let sockView: SocketView | null = null
 
 function update(): void {
   const r = rack(mug)
@@ -146,6 +148,7 @@ function update(): void {
   $('facts').innerHTML = rows.map(([key, v, stop]) => `<dt>${key}</dt><dd class="${stop ? 'stop' : ''}">${v}</dd>`).join('')
 
   printFacts(r, lay)
+  sockView?.set(fit.socket)
   queueGeometry()
 }
 
@@ -263,6 +266,12 @@ try {
   view = new RackView($('view'), r, cooler, layout(r, cooler))
 } catch {
   $('view').innerHTML = '<p class="nogl">this browser couldn\'t start webgl, so there\'s no 3D view. the export still works.</p>'
+}
+
+try {
+  sockView = new SocketView($('sockView'))
+} catch {
+  $('sockView').hidden = true
 }
 
 function choose<T extends string>(selector: string, attr: string, set: (v: T) => void): void {

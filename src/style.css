@@ -199,6 +199,9 @@ a:hover {
   .layout .main {
     display: contents;
   }
+  .kindbar {
+    order: 0;
+  }
   .window {
     order: 1;
   }
@@ -320,7 +323,7 @@ a:hover {
 .panel {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 40px;
   min-width: 0;
 }
 .group {
@@ -450,12 +453,22 @@ a:hover {
   line-height: 18px;
 }
 
-/* the window and the print section under it */
+/* the rack size, the window, and the print section under it */
 .main {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 16px;
   min-width: 0;
+}
+/* the rack size: the first choice, right above the view it changes */
+.kindbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.kindbar .label {
+  color: var(--text-secondary);
 }
 .section {
   margin: 0;
@@ -463,15 +476,53 @@ a:hover {
   line-height: 26px;
   font-weight: 700;
 }
+/* print: its head, the socket, then the two files, with room between them */
 .print {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+.print-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+/* the socket: the line drawing beside its size and the note */
+.socket {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+.sock-view {
+  margin: 0;
+  width: 200px;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+}
+.sock-view:active {
+  cursor: grabbing;
+}
+.sock-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sock-side {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 340px;
 }
-/* a group's name, right above its choices */
-.print .label {
-  margin: 0 0 -8px;
-  color: var(--text-secondary);
+@media (max-width: 560px) {
+  .socket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sock-view {
+    justify-self: center;
+  }
 }
 /* the two files side by side, each a short list of facts over its export */
 .files {
@@ -497,9 +548,6 @@ a:hover {
   grid-column: 1 / -1;
   color: var(--text-primary);
   font-weight: 700;
-}
-.sock {
-  max-width: 300px;
 }
 
 /* the main action: a full-size button filled with action-primary */
