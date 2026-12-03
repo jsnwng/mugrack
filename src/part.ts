@@ -1,16 +1,17 @@
-// The header's picture: the plate you're printing as a line drawing, in the same ink-only style as the socket
-// drawing. It's drawn from the real plate mesh (the one the STL export writes): its creases become the lines,
-// and the mesh itself, drawn into depth only, hides the lines behind it. A fixed view from above.
+// A printed part as a line drawing, in the same ink-only style as the socket drawing: the header's plate, and the
+// plate and posts over their exports. It's drawn from the real mesh (the one the STL export writes): its creases
+// become the lines, and the mesh itself, drawn into depth only, hides the lines behind it. A fixed view from above.
 import * as THREE from 'three'
 import type { Mesh } from './geometry'
 
 const CREASE = 20 // degrees between faces before their shared edge is drawn; the round collars' facets stay smooth
+const MARGIN = 1.04 // a little air around the drawing
 
 function ink(): string {
   return getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#3c402f'
 }
 
-export class PlateView {
+export class PartView {
   private renderer: THREE.WebGLRenderer
   private scene = new THREE.Scene()
   private camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -2000, 2000)
@@ -23,7 +24,8 @@ export class PlateView {
   })
   private root = new THREE.Group()
   private mesh: Mesh | null = null
-  private radius = 1
+  // the drawing's extent as the camera sees it, so it fills its box whatever its shape
+  private box = { cx: 0, cy: 0, w: 1, h: 1 }
 
   constructor(private host: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -34,6 +36,7 @@ export class PlateView {
     this.scene.add(this.root)
     this.camera.position.set(1, 1.15, 1.35).multiplyScalar(500)
     this.camera.lookAt(0, 0, 0)
+    this.camera.updateMatrixWorld()
     new ResizeObserver(() => this.resize()).observe(host)
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       this.line.color.set(ink())
@@ -48,16 +51,24 @@ export class PlateView {
       this.root.remove(o)
       if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments) o.geometry.dispose()
     }
-    // print frame (Z up) to three's (Y up), centered
+    // print frame (Z up) to three's (Y up), on a copy: the mesh's own arrays also feed the 3D view and the STL export
     const g = new THREE.BufferGeometry()
-    g.setAttribute('position', new THREE.BufferAttribute(mesh.positions, 3))
+    g.setAttribute('position', new THREE.BufferAttribute(mesh.positions.slice(), 3))
     g.setIndex(new THREE.BufferAttribute(mesh.indices, 1))
     g.rotateX(-Math.PI / 2)
-    g.computeBoundingBox()
-    const c = g.boundingBox!.getCenter(new THREE.Vector3())
-    g.translate(-c.x, -c.y, -c.z)
-    g.computeBoundingSphere()
-    this.radius = g.boundingSphere!.radius
+
+    // measure it in the camera's view
+    const p = g.getAttribute('position')
+    const v = new THREE.Vector3()
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(this.camera.matrixWorldInverse)
+      x0 = Math.min(x0, v.x)
+      x1 = Math.max(x1, v.x)
+      y0 = Math.min(y0, v.y)
+      y1 = Math.max(y1, v.y)
+    }
+    this.box = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 }
 
     const solid = new THREE.Mesh(g, this.mask)
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, CREASE), this.line)
@@ -71,10 +82,10 @@ export class PlateView {
     const h = this.host.clientHeight
     if (!w || !h) return
     this.renderer.setSize(w, h, false)
-    // fit the plate's width; seen from above at this angle it's wider than it is tall
-    const half = this.radius * 1.02
-    const a = w / h
-    Object.assign(this.camera, { left: -half, right: half, top: half / a, bottom: -half / a })
+    const { cx, cy } = this.box
+    const half = (Math.max(this.box.w, this.box.h * (w / h)) / 2) * MARGIN
+    const halfY = half * (h / w)
+    Object.assign(this.camera, { left: cx - half, right: cx + half, top: cy + halfY, bottom: cy - halfY })
     this.camera.updateProjectionMatrix()
     this.render()
   }

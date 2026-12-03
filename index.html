@@ -18,7 +18,7 @@
     <main class="col wide">
       <!-- the header: the plate as a line drawing, the title, what this does, and a link to the story behind it -->
       <header class="head">
-        <figure class="plate-view" id="plateView" aria-hidden="true"></figure>
+        <figure class="plate-view" id="headView" aria-hidden="true"></figure>
         <div class="head-text">
           <h1 class="title">mugrack</h1>
           <p class="blurb">
@@ -80,10 +80,12 @@
           <!-- one file per column, each with its own export, so the browser never sees two downloads at once -->
           <div class="files">
             <div class="file">
+              <figure class="part-view" id="plateView" aria-hidden="true"></figure>
               <dl class="facts" id="plateFacts"></dl>
               <button type="button" class="btn" id="plateBtn" disabled>loading geometry…</button>
             </div>
             <div class="file">
+              <figure class="part-view" id="postsView" aria-hidden="true"></figure>
               <dl class="facts" id="postFacts"></dl>
               <button type="button" class="btn" id="postsBtn" disabled>loading geometry…</button>
             </div>

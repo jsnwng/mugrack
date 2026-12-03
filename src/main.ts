@@ -3,7 +3,7 @@ import { stl, type Part } from './geometry'
 import { layout, type Layout } from './layout'
 import { loadGeometry, type Geometry } from './manifold'
 import { BED, DEFAULT_COOLER, DEFAULT_MUG, SOCK, plate, rack, type Cooler, type Mug, type Rack } from './rack'
-import { PlateView } from './plate'
+import { PartView } from './part'
 import { SocketView } from './socket'
 import { mountStory } from './story'
 import { RackView, type Kind, type ViewMode } from './view'
@@ -89,7 +89,8 @@ function fields<K extends string>(host: HTMLElement, group: string, dims: Dim<K>
 /* ---------- geometry: the real plates, rebuilt when the mug or the socket changes ---------- */
 
 let geo: Geometry | null = null
-let plates: { key: string; full: Part; half: Part } | null = null
+// the plates and each kind's set of posts, as meshes for the views and the export
+let plates: { key: string; full: Part; half: Part; posts: Record<Kind, Part> } | null = null
 let geoQueued = false
 
 function plateKey(): string {
@@ -104,13 +105,20 @@ function queueGeometry(): void {
     geoQueued = false
     if (!geo) return
     const r = rack(mug)
-    plates = { key: plateKey(), full: geo.part(geo.plate(r, 2, 2, fit.socket)), half: geo.part(geo.plate(r, 1, 2, fit.socket)) }
+    const g = geo
+    const postsFor = (k: Kind) => g.part(g.posts(r.postLen, plate(r, KIND[k].nx, 2).posts.length))
+    plates = {
+      key: plateKey(),
+      full: g.part(g.plate(r, 2, 2, fit.socket)),
+      half: g.part(g.plate(r, 1, 2, fit.socket)),
+      posts: { full: postsFor('full'), half: postsFor('half') },
+    }
     if (view) {
       view.setPlates(plates.full.mesh, plates.half.mesh)
       view.build()
     }
     printFacts(r, layout(r, cooler))
-    plateView?.set(plates[kind].mesh)
+    drawParts()
   })
 }
 
@@ -118,7 +126,17 @@ function queueGeometry(): void {
 
 let view: RackView | null = null
 let sockView: SocketView | null = null
-let plateView: PlateView | null = null
+let headView: PartView | null = null
+let plateView: PartView | null = null
+let postsView: PartView | null = null
+
+// the outlines of what you're printing: in the header, and over each export
+function drawParts(): void {
+  if (plates?.key !== plateKey()) return
+  headView?.set(plates[kind].mesh)
+  plateView?.set(plates[kind].mesh)
+  postsView?.set(plates.posts[kind].mesh)
+}
 
 function update(): void {
   const r = rack(mug)
@@ -153,7 +171,7 @@ function update(): void {
 
   printFacts(r, lay)
   sockView?.set(fit.socket)
-  if (plates?.key === plateKey()) plateView?.set(plates[kind].mesh)
+  drawParts()
   queueGeometry()
 }
 
@@ -224,11 +242,11 @@ function exportPlate(): void {
 }
 
 function exportPosts(): void {
-  if (!geo) return
+  if (!plates) return
   const r = rack(mug)
   const n = plate(r, KIND[kind].nx, 2).posts.length
   const name = `mugrack-${kind}-posts-${n}x${r.postLen.toFixed(2)}mm.stl`
-  save(stl(geo.part(geo.posts(r.postLen, n)).mesh, name), name)
+  save(stl(plates.posts[kind].mesh, name), name)
 }
 
 // sockets from 0.1 under the chosen size to 0.3 over, smallest at -x, and a short post to try in them
@@ -275,10 +293,11 @@ try {
 
 try {
   sockView = new SocketView($('sockView'))
-  plateView = new PlateView($('plateView'))
+  headView = new PartView($('headView'))
+  plateView = new PartView($('plateView'))
+  postsView = new PartView($('postsView'))
 } catch {
-  $('sockView').hidden = true
-  $('plateView').hidden = true
+  for (const id of ['sockView', 'headView', 'plateView', 'postsView']) $(id).hidden = true
 }
 
 function choose<T extends string>(selector: string, attr: string, set: (v: T) => void): void {

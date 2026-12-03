@@ -643,6 +643,17 @@ html:has(.story-dialog[open]) {
   flex-direction: column;
   gap: 16px;
 }
+/* each file's outline, over its facts */
+.part-view {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.part-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .files .facts {
   flex: 1;
   align-content: start;
