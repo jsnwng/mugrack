@@ -3,6 +3,7 @@ import { stl, type Part } from './geometry'
 import { layout, type Layout } from './layout'
 import { loadGeometry, type Geometry } from './manifold'
 import { BED, DEFAULT_COOLER, DEFAULT_MUG, SOCK, plate, rack, type Cooler, type Mug, type Rack } from './rack'
+import { PlateView } from './plate'
 import { SocketView } from './socket'
 import { mountStory } from './story'
 import { RackView, type Kind, type ViewMode } from './view'
@@ -109,6 +110,7 @@ function queueGeometry(): void {
       view.build()
     }
     printFacts(r, layout(r, cooler))
+    plateView?.set(plates[kind].mesh)
   })
 }
 
@@ -116,6 +118,7 @@ function queueGeometry(): void {
 
 let view: RackView | null = null
 let sockView: SocketView | null = null
+let plateView: PlateView | null = null
 
 function update(): void {
   const r = rack(mug)
@@ -150,6 +153,7 @@ function update(): void {
 
   printFacts(r, lay)
   sockView?.set(fit.socket)
+  if (plates?.key === plateKey()) plateView?.set(plates[kind].mesh)
   queueGeometry()
 }
 
@@ -271,8 +275,10 @@ try {
 
 try {
   sockView = new SocketView($('sockView'))
+  plateView = new PlateView($('plateView'))
 } catch {
   $('sockView').hidden = true
+  $('plateView').hidden = true
 }
 
 function choose<T extends string>(selector: string, attr: string, set: (v: T) => void): void {

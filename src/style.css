@@ -111,6 +111,55 @@ a:hover {
   text-align: center;
 }
 
+/* the rack page's header, left-aligned with everything under it: the plate drawn in ink, the title and a short
+   blurb beside it, the two pages as tabs at the right */
+.head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+}
+.plate-view {
+  margin: 0;
+  width: 168px;
+  aspect-ratio: 3 / 2;
+}
+.plate-view canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.blurb {
+  max-width: 40em;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+.head .subnav {
+  margin-top: 0;
+  align-self: end;
+}
+@media (max-width: 760px) {
+  .head {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px 20px;
+  }
+  .plate-view {
+    width: 112px;
+  }
+  .head .subnav {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
 /* the two pages, under the lead: boxed tabs, the current one filled */
 .subnav {
   margin-top: 24px;
